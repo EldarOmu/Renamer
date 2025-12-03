@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload</title>
+</head>
+<body>
+
+<h2>Upload file</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>{{ form.template.label }}</label>
+    {{ form.template }}
+
+    <label>{{ form.files.label }}</label>
+    <input type="file" name="files" multiple>
+
+    <button type="submit">Загрузить</button>
+</form>
+</body>
+</html>
