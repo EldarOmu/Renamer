@@ -11,7 +11,7 @@ def rename_files(files, template):
             new_name = f"{template}{i}{ext}"   # шаблон + номер + расширение
             file_content = f.read()
             if not file_content:
-                file_content = b""  # на случай пустого файла
+                file_content = b""  #на случай пустого файла
             z.writestr(new_name, file_content)
 
     memory_zip.seek(0)

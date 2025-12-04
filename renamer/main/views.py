@@ -7,11 +7,10 @@ def upload_view(request):
     if request.method == "POST":
         form = UploadForm(request.POST, request.FILES)
         if form.is_valid():
-            template = form.cleaned_data['template']  # шаблон от пользователя
-            files = request.FILES.getlist("files")    # все загруженные файлы
+            template = form.cleaned_data['template']    # шаблон от пользователя
+            files = request.FILES.getlist("files")  # все загруженные файлы
             zip_file = rename_files(files, template)
 
-            # имя ZIP по шаблону + 1 (номер первого файла)
             zip_name = f"{template}1.zip"
 
             response = HttpResponse(zip_file, content_type="application/zip")
